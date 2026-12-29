@@ -1,1237 +1,651 @@
-MBG MAS BAHLIL GANTENG
+
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sancheszx Store - Satoru Gojo Edition</title>
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            gojo: {
-              50: '#eef6ff',
-              100: '#e0f0fe',
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              700: '#0369a1',
-              900: '#075985',
-              glow: '#00f0ff',
-              dark: '#080c14',
-              card: '#0f172a',
-              border: '#1e293b'
-            }
-          },
-          boxShadow: {
-            'gojo-glow': '0 0 20px rgba(0, 240, 255, 0.35)',
-            'gojo-strong': '0 0 35px rgba(0, 240, 255, 0.65)'
-          },
-          animation: {
-            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'float': 'float 4s ease-in-out infinite',
-            'eq-bar': 'eq 1.2s ease-in-out infinite alternate'
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-8px)' }
-            },
-            eq: {
-              '0%': { height: '20%' },
-              '100%': { height: '100%' }
-            }
-          }
-        }
-      }
-    }
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070a16">
+<title>NEXORA 3.0</title>
 
-  <!-- Google Fonts & Font Awesome Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #050811;
-      color: #f8fafc;
-      overflow-x: hidden;
-    }
-    
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #080c14;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #0ea5e9;
-      border-radius: 4px;
-    }
-    
-    /* Neon Text Glow */
-    .text-glow {
-      text-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
-    }
-
-    /* Glassmorphism Card */
-    .glass-card {
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-    }
-    
-    .glass-card:hover {
-      border-color: rgba(0, 240, 255, 0.5);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
-    }
-  </style>
+<style>
+:root{
+ --bg:#070a16;--panel:#111a30;--blue:#719aff;
+ --purple:#a16cff;--text:#f3f5ff;--muted:#8998b8;
+ --line:#ffffff16;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;overflow-x:hidden;
+}
+#universe{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.ambient{
+ position:fixed;inset:0;z-index:-3;pointer-events:none;
+ background:radial-gradient(ellipse at 20% 10%,#172c6040,transparent 45%),
+ radial-gradient(ellipse at 90% 80%,#712c8030,transparent 45%),#070a16;
+}
+#loader{
+ position:fixed;inset:0;background:#070a16;z-index:100;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;
+ transition:opacity .7s,visibility .7s;
+}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-logo{font-size:34px;font-weight:900;letter-spacing:7px;color:white}
+.loader-logo span{color:var(--blue)}
+.loader-line{width:180px;height:3px;background:#252e48;margin-top:22px;overflow:hidden;border-radius:5px}
+.loader-line:after{
+ content:"";display:block;width:40%;height:100%;background:var(--blue);
+ animation:loading 1s infinite;
+}
+@keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+@keyframes glow{50%{text-shadow:0 0 25px #719aff}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes appear{from{opacity:0;transform:translateY(20px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.5}}
+header{
+ height:72px;display:flex;align-items:center;justify-content:space-between;
+ padding:0 5%;position:sticky;top:0;z-index:10;
+ background:#090e1de8;backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--line);
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;animation:glow 3s infinite}
+.logo span{color:var(--blue)}
+.header-right{display:flex;align-items:center;gap:17px}
+.clock{text-align:right;color:var(--muted);font-size:12px}
+.avatar{
+ width:37px;height:37px;border-radius:12px;
+ display:grid;place-items:center;font-weight:bold;
+ background:linear-gradient(135deg,#557cff,#a16cff);
+}
+.layout{display:flex;max-width:1500px;margin:auto}
+aside{
+ width:220px;flex-shrink:0;padding:27px 17px;
+ height:calc(100vh - 72px);position:sticky;top:72px;
+ border-right:1px solid var(--line);
+}
+.navtitle{font-size:10px;letter-spacing:2px;color:#657493;margin:20px 12px 10px}
+.nav{
+ padding:13px;border-radius:11px;margin:5px 0;
+ color:var(--muted);font-size:13px;cursor:pointer;transition:.25s;
+}
+.nav:hover,.nav.active{background:#24365c;color:white;transform:translateX(4px)}
+.nav.active{border-left:3px solid var(--blue)}
+main{flex:1;min-width:0;padding:30px 4% 100px}
+.hero{
+ position:relative;overflow:hidden;isolation:isolate;
+ padding:35px;border-radius:24px;
+ background:linear-gradient(130deg,#172b51,#27204a,#142a4a);
+ background-size:200% 200%;animation:heroFlow 9s infinite alternate,appear .8s;
+ border:1px solid #799bff44;
+}
+@keyframes heroFlow{to{background-position:100% 100%}}
+.hero:before{
+ content:"";position:absolute;z-index:-1;
+ width:220px;height:220px;border:1px solid #8aabff55;
+ border-radius:50%;right:35px;top:10px;
+ box-shadow:0 0 35px #688bff33,inset 0 0 35px #688bff33;
+ animation:rotate 20s linear infinite;
+}
+.hero:after{
+ content:"✦";position:absolute;z-index:-1;right:90px;top:30px;
+ font-size:120px;color:#ffffff15;animation:pulse 4s infinite;
+}
+.eyebrow{font-size:11px;letter-spacing:4px;color:#a9c0ff}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:17px 0}
+.hero p{font-size:14px;color:#c2cce6;max-width:480px;line-height:1.7}
+button{
+ border:0;padding:12px 17px;border-radius:10px;
+ background:linear-gradient(120deg,#648cff,#946cff);
+ color:white;font-weight:bold;cursor:pointer;transition:.2s;
+ box-shadow:0 0 14px #688cff25;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 0 22px #688cff80}
+button:active{transform:scale(.95)}
+.secondary{background:#293650;box-shadow:none}
+.section{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:30px 0 15px;
+}
+.section h2{font-size:18px}
+.section small{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{
+ padding:17px;background:#111a30cc;border:1px solid var(--line);border-radius:15px;
+}
+.stat small{color:var(--muted);font-size:10px}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+.search{
+ width:100%;padding:15px;border-radius:12px;
+ background:#111a30;color:white;border:1px solid var(--line);
+ margin-top:20px;outline:none;font-size:14px;
+}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.tool{
+ min-height:130px;padding:17px;border:1px solid var(--line);
+ border-radius:16px;background:linear-gradient(145deg,#16223a,#0e1526);
+ cursor:pointer;position:relative;overflow:hidden;
+ transition:transform .25s,border-color .3s,box-shadow .3s;
+ animation:appear .6s both;
+}
+.tool:hover{
+ transform:translateY(-7px) perspective(500px) rotateX(3deg);
+ border-color:#82a2ff;box-shadow:0 12px 30px #547cff30;
+}
+.tool:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(110deg,transparent,#8caaff19,transparent);
+ transform:translateX(-130%);transition:.7s;
+}
+.tool:hover:after{transform:translateX(130%)}
+.tool .icon{font-size:28px}
+.tool h3{font-size:14px;margin:12px 0 5px}
+.tool p{font-size:11px;color:var(--muted);margin:0}
+.panel{
+ display:none;padding:23px;margin-top:20px;
+ border:1px solid #789aff35;border-radius:18px;
+ background:#111a30f2;animation:appear .4s;
+}
+.panel.active{display:block}
+.panel h2{margin-top:0}
+input,textarea,select{
+ width:100%;padding:13px;margin:7px 0;
+ background:#080f20;color:white;border:1px solid var(--line);
+ border-radius:10px;outline:none;font:inherit;
+}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+.output{
+ padding:17px;background:#202e49;border-radius:12px;
+ margin:14px 0;line-height:1.7;overflow-wrap:anywhere;
+}
+.bigtime{text-align:center;font-size:clamp(38px,8vw,58px);font-weight:900;padding:20px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.options button{width:100%}
+.list{list-style:none;padding:0}
+.list li{
+ padding:12px;background:#202e49;border-radius:10px;
+ margin:7px 0;display:flex;align-items:center;justify-content:space-between;
+ gap:10px;font-size:13px;
+}
+.list li span{overflow-wrap:anywhere}
+.colorbox{height:110px;border-radius:12px;margin:15px 0}
+.hidden{display:none!important}
+.back{margin-bottom:12px}
+footer{text-align:center;color:#63718e;font-size:11px;padding:35px}
+.mobile{
+ display:none;position:fixed;bottom:0;left:0;right:0;
+ background:#10192cf2;backdrop-filter:blur(20px);
+ border-top:1px solid var(--line);z-index:20;
+ justify-content:space-around;padding:11px 2px;
+}
+.mobile div{text-align:center;color:var(--muted);font-size:10px;cursor:pointer}
+.mobile b{display:block;font-size:19px;margin-bottom:3px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}aside{width:190px}}
+@media(max-width:650px){
+ aside{display:none}
+ .mobile{display:flex}
+ main{padding:19px 14px 95px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:24px}
+ .hero:before{right:-90px}
+ .stats{gap:7px}
+ .stat{padding:12px}
+ .stat strong{font-size:19px}
+ .stat small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-gojo-500 selection:text-white pb-24 md:pb-12">
-
-  <!-- ================= NAVBAR HEADER ================= -->
-  <header class="sticky top-0 z-40 w-full glass-card border-b border-gojo-border/60 bg-gojo-dark/80 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        
-        <!-- Logo & Brand Name -->
-        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('shop')">
-          <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-gojo-400 to-cyan-300 shadow-gojo-glow overflow-hidden">
-            <img src="https://placehold.co/100x100/080c14/00f0ff?text=SATORU" alt="Gojo Avatar" class="w-full h-full object-cover rounded-full">
-          </div>
-          <div>
-            <span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-cyan-300 via-gojo-400 to-blue-500 bg-clip-text text-transparent drop-shadow">
-              SANCHESZX STORE
-            </span>
-            <span class="block text-[10px] text-cyan-400 font-semibold tracking-widest uppercase -mt-1">
-              ⚡ Sancheszx Gojo Edition
-            </span>
-          </div>
-        </div>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-2">
-          <button onclick="switchTab('shop')" id="nav-shop" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-cyan-400 bg-gojo-600/20 border border-cyan-500/30">
-            <i class="fa-solid fa-gamepad"></i> Shop Game
-          </button>
-          <button onclick="switchTab('wr')" id="nav-wr" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800">
-            <i class="fa-solid fa-calculator"></i> WR ML Calculator
-          </button>
-          <button onclick="switchTab('history')" id="nav-history" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800">
-            <i class="fa-solid fa-clock-rotate-left"></i> Riwayat
-          </button>
-          <button onclick="openAdminAuthModal()" id="nav-admin" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-cyan-400 hover:bg-slate-800">
-            <i class="fa-solid fa-user-shield"></i> Admin Panel
-          </button>
-        </nav>
-
-        <!-- Status Indicator Mobile / Quick Admin Button -->
-        <div class="flex items-center gap-2">
-          <button onclick="openAdminAuthModal()" class="md:hidden text-xs px-3 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-950/40 text-cyan-300">
-            <i class="fa-solid fa-lock text-[10px]"></i> Admin
-          </button>
-          <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span>Sistem Aktif</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </header>
-
-  <!-- Running Announcement Bar -->
-  <div id="announcement-bar" class="w-full bg-cyan-950/80 border-b border-cyan-500/30 py-1.5 px-4 text-xs text-cyan-300 flex items-center gap-3 overflow-hidden">
-    <span class="bg-cyan-500 text-black px-2 py-0.5 rounded font-extrabold text-[10px] uppercase shrink-0">INFO</span>
-    <marquee id="announcement-text" class="font-medium">Selamat Datang di Sancheszx Store Satoru Gojo Edition! Top Up Game Murah, Cepat, dan Terpercaya 24 Jam Nonstop.</marquee>
-  </div>
-
-  <!-- Maintenance Alert Banner (Hidden by default) -->
-  <div id="maintenance-alert" class="hidden w-full bg-amber-500/20 border-b border-amber-500/50 p-4 text-center text-amber-300 font-bold text-sm">
-    <i class="fa-solid fa-triangle-exclamation mr-2"></i> Website sedang dalam mode perbaikan (Maintenance). Pembelian sementara ditutup!
-  </div>
-
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
-
-    <!-- ================= TAB 1: SHOP GAME (HOMEPAGE) ================= -->
-    <section id="tab-shop" class="tab-content block space-y-8">
-      
-      <!-- Gojo Satoru Hero Banner -->
-      <div class="relative overflow-hidden rounded-3xl glass-card border border-cyan-500/30 p-6 md:p-10 shadow-gojo-glow">
-        <div class="absolute -right-10 -bottom-10 w-64 h-64 md:w-96 md:h-96 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="space-y-3 text-center md:text-left max-w-xl">
-            <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-bold tracking-widest uppercase">
-              ✨ Limitless Domain Expansion
-            </span>
-            <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white leading-tight">
-              TOP UP GAME HARGA <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent text-glow">PALING MURAH</span>
-            </h1>
-            <p class="text-slate-300 text-sm md:text-base font-medium">
-              Proses instan 1-3 detik, sistem otomatis 24 jam. Nikmati alunan lagu galau Indonesia favoritmu sambil belanja!
-            </p>
-            <div class="pt-2 flex flex-wrap gap-3 justify-center md:justify-start text-xs font-semibold text-cyan-300">
-              <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt text-yellow-400"></i> Proses Instan</span>
-              <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-emerald-400"></i> 100% Legal</span>
-              <span class="flex items-center gap-1.5"><i class="fa-solid fa-headset text-cyan-400"></i> CS 24/7</span>
-            </div>
-          </div>
-          
-          <!-- Character Visual Card -->
-          <div class="shrink-0 relative group">
-            <div class="w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden border-2 border-cyan-400/50 shadow-gojo-strong transition duration-500 transform group-hover:scale-105">
-              <img src="https://placehold.co/400x400/080c14/00f0ff?text=SATORU+GOJO" alt="Satoru Gojo" class="w-full h-full object-cover">
-            </div>
-            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-slate-900/90 border border-cyan-500/40 px-3 py-1 rounded-full text-[11px] font-bold text-cyan-300 whitespace-nowrap shadow-lg">
-              👑 Sancheszx Store
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Grid Pilih Game -->
-      <div class="space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h2 class="text-xl font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-fire text-cyan-400"></i> Pilih Game Populer
-          </h2>
-          <span class="text-xs text-slate-400">Klik game untuk top up</span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4" id="game-grid">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-      <!-- Checkout Form Section (Dynamic) -->
-      <div id="checkout-section" class="scroll-mt-24 space-y-6">
-        <div class="glass-card rounded-2xl p-6 border border-cyan-500/30 space-y-6">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center border border-cyan-500/40">1</span>
-              <div>
-                <h3 class="font-bold text-lg text-white" id="selected-game-title">Free Fire</h3>
-                <p class="text-xs text-slate-400">Lengkapi data akun dan pilih nominal top up</p>
-              </div>
-            </div>
-            <span id="selected-game-badge" class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-semibold">Game Terpilih</span>
-          </div>
-
-          <!-- Step 1: Input Data User ID -->
-          <div class="space-y-3">
-            <label class="block text-sm font-semibold text-slate-200">Masukkan Data Akun Game</label>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <input type="text" id="user-id" placeholder="Masukkan User ID / User ID (Zone)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 transition" oninput="validateAccountInput()">
-              </div>
-              <div class="flex gap-2">
-                <button onclick="checkNicknameSimulated()" class="w-full md:w-auto px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 text-cyan-400 hover:bg-slate-700 text-sm font-semibold transition flex items-center justify-center gap-2">
-                  <i class="fa-solid fa-magnifying-glass"></i> Cek Nickname
-                </button>
-              </div>
-            </div>
-            <div id="nickname-result" class="hidden text-xs px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300 font-medium">
-              <!-- Result text -->
-            </div>
-          </div>
-
-          <!-- Step 2: Pilih Nominal Top Up -->
-          <div class="space-y-3">
-            <label class="block text-sm font-semibold text-slate-200">Pilih Nominal Top Up</label>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5" id="denomination-grid">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <!-- Step 3: Kode Kupon Diskon & Metode Pembayaran -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-800">
-            <!-- Kupon Diskon -->
-            <div class="space-y-3">
-              <label class="block text-sm font-semibold text-slate-200">Kode Kupon Diskon (Opsional)</label>
-              <div class="flex gap-2">
-                <input type="text" id="coupon-input" placeholder="Masukkan kode kupon" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400 transition uppercase">
-                <button onclick="applyCoupon()" class="px-4 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl text-sm transition shrink-0">
-                  Pakai
-                </button>
-              </div>
-              <div id="coupon-status" class="hidden text-xs font-semibold"></div>
-            </div>
-
-            <!-- Ringkasan & Pembayaran -->
-            <div class="space-y-3 bg-slate-900/80 p-4 rounded-xl border border-slate-800">
-              <h4 class="font-bold text-sm text-slate-300">Ringkasan Pembayaran</h4>
-              <div class="space-y-1.5 text-xs">
-                <div class="flex justify-between text-slate-400">
-                  <span>Harga Item:</span>
-                  <span id="summary-price" class="text-white font-semibold">Rp 0</span>
-                </div>
-                <div class="flex justify-between text-slate-400">
-                  <span>Potongan Diskon:</span>
-                  <span id="summary-discount" class="text-emerald-400 font-semibold">- Rp 0</span>
-                </div>
-                <div class="flex justify-between text-sm pt-2 border-t border-slate-800 font-extrabold">
-                  <span class="text-white">Total Bayar:</span>
-                  <span id="summary-total" class="text-cyan-400 text-base">Rp 0</span>
-                </div>
-              </div>
-              <button onclick="processCheckout()" class="w-full mt-3 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm shadow-gojo-glow transition transform active:scale-95">
-                <i class="fa-solid fa-cart-shopping mr-2"></i> BAYAR SEKARANG
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Testimoni Pelanggan Section -->
-      <div class="space-y-4 pt-6">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-star text-yellow-400"></i> Ulasan & Testimoni Pelanggan
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="testimonial-container">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ================= TAB 2: WIN RATE ML CALCULATOR ================= -->
-    <section id="tab-wr" class="tab-content hidden space-y-6">
-      <div class="max-w-2xl mx-auto glass-card rounded-2xl p-6 md:p-8 border border-cyan-500/30 space-y-6">
-        <div class="text-center space-y-2">
-          <h2 class="text-2xl font-black text-white flex items-center justify-center gap-2">
-            <i class="fa-solid fa-calculator text-cyan-400"></i> Kalkulator Win Rate MLBB
-          </h2>
-          <p class="text-xs text-slate-400">Hitung berapa kemenangan beruntun (win streak) yang dibutuhkan untuk mencapai target Win Rate kamu.</p>
-        </div>
-
-        <div class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Total Pertandingan Saat Ini</label>
-            <input type="number" id="wr-total-matches" placeholder="Contoh: 500" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Win Rate Saat Ini (%)</label>
-            <input type="number" step="0.1" id="wr-current" placeholder="Contoh: 52.5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Target Win Rate (%)</label>
-            <input type="number" step="0.1" id="wr-target" placeholder="Contoh: 60" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
-          </div>
-          <button onclick="calculateWR()" class="w-full py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl text-sm transition shadow-gojo-glow">
-            Hitung Kemenangan
-          </button>
-        </div>
-
-        <div id="wr-result-box" class="hidden p-4 rounded-xl bg-slate-900 border border-cyan-500/40 text-center space-y-2">
-          <span class="text-xs text-slate-400 block">Kamu membutuhkan sekitar:</span>
-          <span id="wr-result-text" class="text-2xl font-black text-cyan-400 block">0 Win Streak</span>
-          <p class="text-xs text-slate-300">tanpa kekalahan sama sekali untuk mencapai target tersebut!</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 3: RIWAYAT TRANSAKSI ================= -->
-    <section id="tab-history" class="tab-content hidden space-y-6">
-      <div class="glass-card rounded-2xl p-6 border border-cyan-500/30 space-y-4">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-clock-rotate-left text-cyan-400"></i> Riwayat Pembelian Anda
-        </h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
-            <thead class="bg-slate-900 text-slate-400 uppercase font-semibold">
-              <tr>
-                <th class="p-3">ID Transaksi</th>
-                <th class="p-3">Game</th>
-                <th class="p-3">Nominal</th>
-                <th class="p-3">Total Bayar</th>
-                <th class="p-3">Status</th>
-              </tr>
-            </thead>
-            <tbody id="history-table-body" class="divide-y divide-slate-800 text-slate-300">
-              <!-- Populated by JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 4: ADMIN PANEL ================= -->
-    <section id="tab-admin" class="tab-content hidden space-y-6">
-      <div class="glass-card rounded-2xl p-6 border border-cyan-500/30 space-y-6">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-user-gear text-2xl text-cyan-400"></i>
-            <div>
-              <h2 class="text-xl font-bold text-white">Admin Control Panel</h2>
-              <p class="text-xs text-slate-400">Kelola toko, musik BGM, promo, dan maintenance</p>
-            </div>
-          </div>
-          <button onclick="switchTab('shop')" class="text-xs text-slate-400 hover:text-white underline">Keluar Admin</button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-          <!-- Admin Box 1: Atur Musik Latar (BGM Galau Indo) -->
-          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 space-y-4">
-            <h3 class="font-bold text-sm text-cyan-300 flex items-center gap-2">
-              <i class="fa-solid fa-music"></i> Atur Musik Latar (BGM Galau Indo)
-            </h3>
-            <p class="text-xs text-slate-400">Pilih lagu galau populer Indonesia dari daftar atau pakai link custom MP3 sendiri!</p>
-            
-            <div class="space-y-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Pilih Lagu Siap Pakai:</label>
-                <select id="admin-bgm-select" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" onchange="handlePresetSongSelect()">
-                  <!-- Preset options populated by JS -->
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Atau Link Custom Audio MP3 Direct URL:</label>
-                <input type="text" id="admin-bgm-url" placeholder="https://example.com/lagu.mp3" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
-              </div>
-
-              <button onclick="saveAdminBgmSettings()" class="w-full py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl text-xs transition">
-                <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan & Putar Musik
-              </button>
-            </div>
-          </div>
-
-          <!-- Admin Box 2: Atur Kupon Diskon -->
-          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 space-y-4">
-            <h3 class="font-bold text-sm text-cyan-300 flex items-center gap-2">
-              <i class="fa-solid fa-ticket"></i> Atur Kupon Diskon Dinamis
-            </h3>
-            <div class="space-y-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Kode Kupon Diskon:</label>
-                <input type="text" id="admin-coupon-code" placeholder="Contoh: SANCHESZX" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white uppercase focus:outline-none">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Nominal Potongan (Rp):</label>
-                <input type="number" id="admin-coupon-discount" placeholder="Contoh: 5000" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
-              </div>
-              <button onclick="saveAdminCoupon()" class="w-full py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl text-xs transition">
-                <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Kupon Diskon
-              </button>
-            </div>
-          </div>
-
-          <!-- Admin Box 3: Pengumuman Running Text & Maintenance -->
-          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 space-y-4">
-            <h3 class="font-bold text-sm text-cyan-300 flex items-center gap-2">
-              <i class="fa-solid fa-bullhorn"></i> Pengumuman & Maintenance Mode
-            </h3>
-            <div class="space-y-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Teks Running Announcement:</label>
-                <input type="text" id="admin-announcement-input" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
-              </div>
-              <div class="flex items-center justify-between pt-2">
-                <span class="text-xs font-semibold text-slate-300">Status Maintenance:</span>
-                <button onclick="toggleMaintenanceMode()" id="maintenance-toggle-btn" class="px-4 py-1.5 rounded-lg text-xs font-bold transition bg-slate-800 text-slate-400">
-                  OFF
-                </button>
-              </div>
-              <button onclick="saveAdminAnnouncement()" class="w-full py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl text-xs transition">
-                <i class="fa-solid fa-floppy-disk mr-1"></i> Update Pengumuman
-              </button>
-            </div>
-          </div>
-
-          <!-- Admin Box 4: Tambah Testimoni Baru -->
-          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 space-y-4">
-            <h3 class="font-bold text-sm text-cyan-300 flex items-center gap-2">
-              <i class="fa-solid fa-comment-dots"></i> Tambah Testimoni Baru
-            </h3>
-            <div class="space-y-3">
-              <div>
-                <input type="text" id="admin-testi-name" placeholder="Nama Pelanggan" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-              </div>
-              <div>
-                <input type="text" id="admin-testi-msg" placeholder="Ulasan / Pesan Testimoni" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-              </div>
-              <button onclick="addNewTestimonial()" class="w-full py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl text-xs transition">
-                <i class="fa-solid fa-plus mr-1"></i> Tambah Ulasan
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ================= FLOATING MUSIC PLAYER (BGM CONTROLLER) ================= -->
-  <div class="fixed bottom-4 right-4 z-50 flex items-center gap-3 bg-slate-900/90 border border-cyan-500/50 p-2.5 rounded-full shadow-gojo-glow backdrop-blur-md">
-    <!-- Equalizer Animation Icon -->
-    <div class="flex items-end gap-0.5 h-4 w-4 px-1" id="music-eq">
-      <span class="w-1 bg-cyan-400 animate-eq-bar rounded-full"></span>
-      <span class="w-1 bg-cyan-300 animate-eq-bar rounded-full" style="animation-delay: 0.2s"></span>
-      <span class="w-1 bg-blue-400 animate-eq-bar rounded-full" style="animation-delay: 0.4s"></span>
-    </div>
-
-    <!-- Song Info Display -->
-    <div class="hidden sm:block text-[11px] leading-tight pr-2">
-      <div id="bgm-title-display" class="font-bold text-cyan-300 truncate max-w-[140px]">Diary Depresiku</div>
-      <div id="bgm-artist-display" class="text-slate-400 text-[9px] truncate max-w-[140px]">Last Child</div>
-    </div>
-
-    <!-- Play/Pause Toggle Button -->
-    <button onclick="toggleMusic()" id="music-toggle-btn" class="w-9 h-9 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white flex items-center justify-center shadow-lg transition transform active:scale-95">
-      <i class="fa-solid fa-play text-xs" id="music-icon"></i>
-    </button>
-  </div>
-
-  <!-- Audio Element (BGM) -->
-  <audio id="bgm-audio" loop preload="auto"></audio>
-
-  <!-- ================= BOTTOM NAVIGATION (MOBILE ONLY) ================= -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 border-t border-slate-800 flex justify-around py-2">
-    <button onclick="switchTab('shop')" class="flex flex-col items-center gap-1 text-[10px] text-cyan-400 font-bold">
-      <i class="fa-solid fa-gamepad text-base"></i> Shop
-    </button>
-    <button onclick="switchTab('wr')" class="flex flex-col items-center gap-1 text-[10px] text-slate-400">
-      <i class="fa-solid fa-calculator text-base"></i> WR ML
-    </button>
-    <button onclick="switchTab('history')" class="flex flex-col items-center gap-1 text-[10px] text-slate-400">
-      <i class="fa-solid fa-clock-rotate-left text-base"></i> Riwayat
-    </button>
-    <button onclick="openAdminAuthModal()" class="flex flex-col items-center gap-1 text-[10px] text-slate-400">
-      <i class="fa-solid fa-user-shield text-base"></i> Admin
-    </button>
-  </div>
-
-  <!-- ================= MODAL AUTH ADMIN (PIN LOCK) ================= -->
-  <div id="admin-auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="glass-card w-full max-w-sm rounded-2xl p-6 border border-cyan-500/40 space-y-4 text-center">
-      <div class="w-12 h-12 rounded-full bg-cyan-500/20 text-cyan-400 mx-auto flex items-center justify-center text-xl border border-cyan-500/40">
-        <i class="fa-solid fa-lock"></i>
-      </div>
-      <h3 class="text-lg font-bold text-white">Masukkan PIN Admin</h3>
-      <p class="text-xs text-slate-400">Masukkan 4 digit PIN keamanan untuk mengakses Admin Panel</p>
-      
-      <input type="password" id="admin-pin-input" maxlength="4" placeholder="••••" class="w-full text-center tracking-widest text-2xl bg-slate-900 border border-slate-700 rounded-xl py-3 text-white focus:outline-none focus:border-cyan-400">
-      
-      <div id="pin-error-msg" class="hidden text-xs text-rose-400 font-semibold">PIN salah! Silakan coba lagi.</div>
-
-      <div class="flex gap-2">
-        <button onclick="closeAdminAuthModal()" class="w-1/2 py-2.5 rounded-xl border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-800">
-          Batal
-        </button>
-        <button onclick="verifyAdminPin()" class="w-1/2 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition">
-          Masuk
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL INVOICE PEMBAYARAN ================= -->
-  <div id="invoice-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
-    <div class="glass-card w-full max-w-md rounded-2xl p-6 border border-cyan-500/40 space-y-5 my-8">
-      
-      <!-- Invoice Header -->
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <span class="text-[10px] text-cyan-400 font-bold uppercase tracking-wider">INVOICE PEMBAYARAN</span>
-          <h3 class="text-base font-bold text-white" id="inv-id">INV-1001</h3>
-        </div>
-        <button onclick="closeInvoiceModal()" class="text-slate-400 hover:text-white">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-
-      <!-- Detail Pesanan -->
-      <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
-        <div class="flex justify-between text-slate-400">
-          <span>Game:</span>
-          <span id="inv-game" class="text-white font-semibold">-</span>
-        </div>
-        <div class="flex justify-between text-slate-400">
-          <span>User ID:</span>
-          <span id="inv-user-id" class="text-white font-semibold">-</span>
-        </div>
-        <div class="flex justify-between text-slate-400">
-          <span>Item:</span>
-          <span id="inv-item" class="text-white font-semibold">-</span>
-        </div>
-        <div class="flex justify-between text-slate-400 pt-2 border-t border-slate-800 font-bold text-sm">
-          <span class="text-slate-200">Total Tagihan:</span>
-          <span id="inv-total" class="text-cyan-400 font-extrabold">-</span>
-        </div>
-      </div>
-
-      <!-- Pilihan Metode Pembayaran -->
-      <div class="space-y-3">
-        <label class="block text-xs font-bold text-slate-300">Pilih Metode Pembayaran:</label>
-        
-        <div class="space-y-2">
-          <!-- QRIS Option -->
-          <div onclick="selectPaymentMethod('qris')" id="pay-qris" class="payment-method-card p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer flex items-center justify-between hover:border-cyan-500/50 transition">
-            <div class="flex items-center gap-3">
-              <i class="fa-solid fa-qrcode text-lg text-cyan-400"></i>
-              <span class="text-xs font-semibold text-white">QRIS All Payment (Scan QR)</span>
-            </div>
-            <input type="radio" name="pay-option" class="accent-cyan-400">
-          </div>
-
-          <!-- GoPay Option -->
-          <div onclick="selectPaymentMethod('gopay')" id="pay-gopay" class="payment-method-card p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer flex items-center justify-between hover:border-cyan-500/50 transition">
-            <div class="flex items-center gap-3">
-              <i class="fa-solid fa-wallet text-lg text-blue-400"></i>
-              <div>
-                <span class="text-xs font-semibold text-white block">GoPay</span>
-                <span class="text-[10px] text-slate-400 block">085603088228 (a.n. Sancheszx)</span>
-              </div>
-            </div>
-            <input type="radio" name="pay-option" class="accent-cyan-400">
-          </div>
-
-          <!-- DANA Option -->
-          <div onclick="selectPaymentMethod('dana')" id="pay-dana" class="payment-method-card p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer flex items-center justify-between hover:border-cyan-500/50 transition">
-            <div class="flex items-center gap-3">
-              <i class="fa-solid fa-mobile-retro text-lg text-sky-400"></i>
-              <div>
-                <span class="text-xs font-semibold text-white block">DANA</span>
-                <span class="text-[10px] text-slate-400 block">083878003915 (a.n. Sancheszx)</span>
-              </div>
-            </div>
-            <input type="radio" name="pay-option" class="accent-cyan-400">
-          </div>
-        </div>
-      </div>
-
-      <!-- Payment QR Code Display Container -->
-      <div id="qr-code-display" class="hidden text-center p-4 bg-white rounded-xl space-y-2">
-        <img src="https://placehold.co/250x250/ffffff/080c14?text=SCAN+QRIS+DISINI" alt="QRIS Code" class="w-48 h-48 mx-auto border">
-        <span class="text-[11px] font-bold text-slate-800 block">Scan QRIS menggunakan Mobile Banking / e-Wallet</span>
-      </div>
-
-      <!-- Account Number Display Container -->
-      <div id="ewallet-number-display" class="hidden p-3 bg-slate-900 border border-cyan-500/40 rounded-xl text-center space-y-1">
-        <span class="text-[10px] text-slate-400 block">Nomor Tujuan Transfer:</span>
-        <div class="flex items-center justify-center gap-2">
-          <span id="ewallet-num-text" class="text-base font-extrabold text-cyan-300">085603088228</span>
-          <button onclick="copyToClipboard(document.getElementById('ewallet-num-text').innerText)" class="text-xs text-slate-400 hover:text-white px-2 py-1 bg-slate-800 rounded">
-            Copy
-          </button>
-        </div>
-      </div>
-
-      <!-- Redirect WhatsApp Confirmation Button -->
-      <button onclick="sendToWhatsApp()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
-        <i class="fa-brands fa-whatsapp text-lg"></i> KONFIRMASI KE WHATSAPP
-      </button>
-
-    </div>
-  </div>
-
-  <!-- Custom Alert Notification Box -->
-  <div id="toast-notif" class="hidden fixed top-20 right-4 z-50 px-4 py-3 rounded-xl glass-card border border-cyan-500/50 text-xs font-bold text-cyan-300 shadow-gojo-glow transition">
-    <span id="toast-msg">Pesan Notifikasi</span>
-  </div>
-
-
-  <!-- ================= JAVASCRIPT LOGIC ================= -->
-  <script>
-    /* --- DATA & STATE MANAGEMENT --- */
-    
-    // Preset Daftar Lagu Galau Indonesia
-    const PRESET_BGMS = [
-      {
-        id: "diary_depresiku",
-        title: "Diary Depresiku",
-        artist: "Last Child",
-        url: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3"
-      },
-      {
-        id: "selamat_tinggal",
-        title: "Selamat Tinggal",
-        artist: "Virgoun feat. Audy",
-        url: "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3"
-      },
-      {
-        id: "jiwa_bersedih",
-        title: "Jiwa Yang Bersedih",
-        artist: "Ghea Indrawati",
-        url: "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8b418fa.mp3"
-      },
-      {
-        id: "bertaut",
-        title: "Bertaut",
-        artist: "Nadin Amizah",
-        url: "https://cdn.pixabay.com/download/audio/2022/10/14/audio_99395d9099.mp3"
-      },
-      {
-        id: "about_you",
-        title: "About You",
-        artist: "The 1975",
-        url: "https://cdn.pixabay.com/download/audio/2023/08/18/audio_78bc2b7f36.mp3"
-      },
-      {
-        id: "katy_perry_togaw",
-        title: "The One That Got Away",
-        artist: "Katy Perry",
-        url: "https://cdn.pixabay.com/download/audio/2022/03/24/audio_11676d91d1.mp3"
-      }
-    ];
-
-    // Data Daftar Game & Nominal Top Up
-    const GAMES_DATA = [
-      {
-        id: "ff",
-        name: "Free Fire",
-        image: "https://placehold.co/200x200/080c14/00f0ff?text=FREE+FIRE",
-        denominations: [
-          { id: "ff_1", name: "50 Diamonds", price: 8000 },
-          { id: "ff_2", name: "145 Diamonds", price: 21000 },
-          { id: "ff_3", name: "355 Diamonds", price: 49000 },
-          { id: "ff_4", name: "720 Diamonds", price: 97000 },
-          { id: "ff_5", name: "1450 Diamonds", price: 196000 },
-          { id: "ff_6", name: "membership mingguan", price:31000 },
-          { id: "ff_7", name: "membership bulanan", price:92000 },
-       ]
-      },
-      {
-        id: "ml",
-        name: "Mobile Legends",
-        image: "https://placehold.co/200x200/080c14/00f0ff?text=MOBILE+LEGENDS",
-        denominations: [
-          { id: "ml_1", name: "5 Diamonds", price: 1000 },
-          { id: "ml_2", name: "10 Diamonds", price: 2000 },
-          { id: "ml_3", name: "12 Diamonds", price: 2300 },
-          { id: "ml_4", name: "50 Diamonds", price: 8000 },
-          { id: "ml_5", name: "80 Diamonds", price: 12000 }
-        ]
-      },
-      {
-        id: "pubg",
-        name: "PUBG Mobile",
-        image: "https://placehold.co/200x200/080c14/00f0ff?text=PUBG+MOBILE",
-        denominations: [
-          { id: "pubg_1", name: "60 UC", price: 14000 },
-          { id: "pubg_2", name: "325 UC", price: 72000 },
-          { id: "pubg_3", name: "660 UC", price: 145000 }
-        ]
-      },
-      {
-        id: "coc",
-        name: "Clash of Clans",
-        image: "https://placehold.co/200x200/080c14/00f0ff?text=CLASH+OF+CLANS",
-        denominations: [
-          { id: "coc_1", name: "80 Gems", price: 16000 },
-          { id: "coc_2", name: "500 Gems", price: 79000 },
-          { id: "coc_3", name: "Gold Pass", price: 119000 }
-        ]
-      },
-      {
-        id: "hok",
-        name: "Honor of Kings",
-        image: "https://placehold.co/200x200/080c14/00f0ff?text=HONOR+OF+KINGS",
-        denominations: [
-          { id: "hok_1", name: "80 Tokens", price: 16000 },
-          { id: "hok_2", name: "240 Tokens", price: 48000 },
-          { id: "hok_3", name: "600 Tokens", price: 119000 }
-        ]
-      },
-      {
-        id: "roblox",
-        name: "Roblox",
-        image: "https://placehold.co/200x200/080c14/00f0ff?text=ROBLOX",
-        denominations: [
-          { id: "roblox_1", name: "80 Robux", price: 18000 },
-          { id: "roblox_2", name: "400 Robux", price: 75000 },
-          { id: "roblox_3", name: "800 Robux", price: 145000 }
-        ]
-      }
-    ];
-
-    // Data Testimoni Awal
-    let testimonialsData = [
-      { name: "Rizky MLBB", text: "Gokil banget top up ML di sini cuma 2 detik langsung masuk! BGM lagunya juga asyik pas belanja." },
-      { name: "Bagus FF", text: "Recommended seller banget. Pakai kupon diskon dapet potongan 5rb, lumayan buat tambah diamond." },
-      { name: "Siti Rahma", text: "Tampilan Gojo Satoru-nya keren abis neon birunya! Admin fast respon di WhatsApp." }
-    ];
-
-    // System States
-    let selectedGame = GAMES_DATA[0];
-    let selectedDenom = null;
-    let currentCoupon = { code: "SANCHESZX", discount: 5000 };
-    let activeDiscount = 0;
-    let isMaintenance = false;
-    let transactionsHistory = [];
-    let isMusicPlaying = false;
-    let activeBgm = PRESET_BGMS[0]; // Default: Last Child - Diary Depresiku
-
-    /* --- INITIALIZATION --- */
-    window.onload = function() {
-      renderGameGrid();
-      selectGame(GAMES_DATA[0].id);
-      renderTestimonials();
-      initBgmOptions();
-      setupAudioPlayer();
-    };
-
-    /* --- TAB SWITCHING LOGIC --- */
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-
-      // Update active styling on navbar buttons
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('text-cyan-400', 'bg-gojo-600/20', 'border', 'border-cyan-500/30');
-        btn.classList.add('text-slate-400');
-      });
-
-      const activeBtn = document.getElementById(`nav-${tabId}`);
-      if(activeBtn) {
-        activeBtn.classList.remove('text-slate-400');
-        activeBtn.classList.add('text-cyan-400', 'bg-gojo-600/20', 'border', 'border-cyan-500/30');
-      }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /* --- GAME & CHECKOUT LOGIC --- */
-    function renderGameGrid() {
-      const container = document.getElementById('game-grid');
-      container.innerHTML = GAMES_DATA.map(game => `
-        <div onclick="selectGame('${game.id}')" class="glass-card rounded-2xl p-3 cursor-pointer transition transform hover:-translate-y-1 text-center group">
-          <div class="w-full h-24 rounded-xl overflow-hidden mb-2 border border-slate-700 group-hover:border-cyan-400">
-            <img src="${game.image}" alt="${game.name}" class="w-full h-full object-cover">
-          </div>
-          <span class="text-xs font-bold text-slate-200 group-hover:text-cyan-300 block truncate">${game.name}</span>
-        </div>
-      `).join('');
-    }
-
-    function selectGame(gameId) {
-      selectedGame = GAMES_DATA.find(g => g.id === gameId);
-      selectedDenom = null;
-      activeDiscount = 0;
-
-      document.getElementById('selected-game-title').innerText = selectedGame.name;
-      document.getElementById('selected-game-badge').innerText = selectedGame.name;
-      document.getElementById('coupon-input').value = '';
-      document.getElementById('coupon-status').classList.add('hidden');
-
-      renderDenominations();
-      updateSummary();
-
-      // Scroll smoothly to checkout section
-      document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function renderDenominations() {
-      const container = document.getElementById('denomination-grid');
-      container.innerHTML = selectedGame.denominations.map(denom => `
-        <div onclick="selectDenom('${denom.id}')" id="denom-${denom.id}" class="denom-card p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer hover:border-cyan-500/60 transition text-center space-y-1">
-          <span class="text-xs font-bold text-white block">${denom.name}</span>
-          <span class="text-[11px] text-cyan-400 font-semibold block">Rp ${denom.price.toLocaleString('id-ID')}</span>
-        </div>
-      `).join('');
-    }
-
-    function selectDenom(denomId) {
-      selectedDenom = selectedGame.denominations.find(d => d.id === denomId);
-      document.querySelectorAll('.denom-card').forEach(el => {
-        el.classList.remove('border-cyan-400', 'bg-cyan-950/40', 'shadow-gojo-glow');
-        el.classList.add('border-slate-800');
-      });
-
-      const selectedEl = document.getElementById(`denom-${denomId}`);
-      if(selectedEl) {
-        selectedEl.classList.remove('border-slate-800');
-        selectedEl.classList.add('border-cyan-400', 'bg-cyan-950/40', 'shadow-gojo-glow');
-      }
-      updateSummary();
-    }
-
-    function checkNicknameSimulated() {
-      const userId = document.getElementById('user-id').value.trim();
-      const resBox = document.getElementById('nickname-result');
-      
-      if(!userId) {
-        showToast("Masukkan User ID terlebih dahulu!");
-        return;
-      }
-
-      resBox.classList.remove('hidden');
-      resBox.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-2"></i> Mengecek Nickname ID: ${userId}...`;
-
-      setTimeout(() => {
-        resBox.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> ID Ditemukan: <span class="text-white font-bold">Gojo_Sancheszx#${userId.slice(-4)}</span> (Server Indonesia)`;
-      }, 1000);
-    }
-
-    function validateAccountInput() {
-      // Clear nickname check on input change
-      document.getElementById('nickname-result').classList.add('hidden');
-    }
-
-    function applyCoupon() {
-      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
-      const statusBox = document.getElementById('coupon-status');
-      statusBox.classList.remove('hidden');
-
-      if(currentCoupon && code === currentCoupon.code.toUpperCase()) {
-        activeDiscount = currentCoupon.discount;
-        statusBox.className = "text-xs font-semibold text-emerald-400";
-        statusBox.innerText = `✓ Kupon Aktif! Potongan Rp ${activeDiscount.toLocaleString('id-ID')}`;
-        showToast("Kupon diskon berhasil digunakan!");
-      } else {
-        activeDiscount = 0;
-        statusBox.className = "text-xs font-semibold text-rose-400";
-        statusBox.innerText = "✕ Kode kupon tidak valid atau kadaluarsa!";
-      }
-      updateSummary();
-    }
-
-    function updateSummary() {
-      const price = selectedDenom ? selectedDenom.price : 0;
-      const total = Math.max(0, price - activeDiscount);
-
-      document.getElementById('summary-price').innerText = `Rp ${price.toLocaleString('id-ID')}`;
-      document.getElementById('summary-discount').innerText = `- Rp ${activeDiscount.toLocaleString('id-ID')}`;
-      document.getElementById('summary-total').innerText = `Rp ${total.toLocaleString('id-ID')}`;
-    }
-
-    function processCheckout() {
-      if(isMaintenance) {
-        alert("Website sedang dalam mode Maintenance. Pembelian tidak dapat dilakukan saat ini!");
-        return;
-      }
-
-      const userId = document.getElementById('user-id').value.trim();
-      if(!userId) {
-        showToast("Harap isi User ID Akun Game Anda!");
-        return;
-      }
-      if(!selectedDenom) {
-        showToast("Harap pilih nominal top up!");
-        return;
-      }
-
-      const totalPrice = Math.max(0, selectedDenom.price - activeDiscount);
-      const invId = `INV-${Math.floor(100000 + Math.random() * 900000)}`;
-
-      document.getElementById('inv-id').innerText = invId;
-      document.getElementById('inv-game').innerText = selectedGame.name;
-      document.getElementById('inv-user-id').innerText = userId;
-      document.getElementById('inv-item').innerText = selectedDenom.name;
-      document.getElementById('inv-total').innerText = `Rp ${totalPrice.toLocaleString('id-ID')}`;
-
-      // Reset payment selection
-      document.getElementById('qr-code-display').classList.add('hidden');
-      document.getElementById('ewallet-number-display').classList.add('hidden');
-      document.querySelectorAll('.payment-method-card').forEach(c => c.classList.remove('border-cyan-400'));
-
-      // Save to transaction history
-      transactionsHistory.unshift({
-        id: invId,
-        game: selectedGame.name,
-        item: selectedDenom.name,
-        total: `Rp ${totalPrice.toLocaleString('id-ID')}`,
-        status: 'Menunggu Pembayaran'
-      });
-      renderHistoryTable();
-
-      document.getElementById('invoice-modal').classList.remove('hidden');
-    }
-
-    function selectPaymentMethod(type) {
-      document.querySelectorAll('.payment-method-card').forEach(c => c.classList.remove('border-cyan-400'));
-      document.getElementById(`pay-${type}`).classList.add('border-cyan-400');
-
-      const qrDisplay = document.getElementById('qr-code-display');
-      const numDisplay = document.getElementById('ewallet-number-display');
-      const numText = document.getElementById('ewallet-num-text');
-
-      if(type === 'qris') {
-        qrDisplay.classList.remove('hidden');
-        numDisplay.classList.add('hidden');
-      } else if(type === 'gopay') {
-        qrDisplay.classList.add('hidden');
-        numDisplay.classList.remove('hidden');
-        numText.innerText = "085603088228";
-      } else if(type === 'dana') {
-        qrDisplay.classList.add('hidden');
-        numDisplay.classList.remove('hidden');
-        numText.innerText = "083878003915";
-      }
-    }
-
-    function closeInvoiceModal() {
-      document.getElementById('invoice-modal').classList.add('hidden');
-    }
-
-    function sendToWhatsApp() {
-      const invId = document.getElementById('inv-id').innerText;
-      const game = document.getElementById('inv-game').innerText;
-      const userId = document.getElementById('inv-user-id').innerText;
-      const item = document.getElementById('inv-item').innerText;
-      const total = document.getElementById('inv-total').innerText;
-
-      const message = `Halo Admin Sancheszx Store, saya mau konfirmasi pembayaran top up:\n\n📌 ID Invoice: ${invId}\n🎮 Game: ${game}\n👤 User ID: ${userId}\n💎 Nominal: ${item}\n💰 Total Bayar: ${total}\n\nMohon segera diproses ya admin, terima kasih!`;
-      const waUrl = `https://wa.me/6285603088228?text=${encodeURIComponent(message)}`;
-      
-      window.open(waUrl, '_blank');
-    }
-
-    /* --- TESTIMONIALS & WR CALCULATOR --- */
-    function renderTestimonials() {
-      const container = document.getElementById('testimonial-container');
-      container.innerHTML = testimonialsData.map(t => `
-        <div class="glass-card rounded-xl p-4 border border-slate-800 space-y-2">
-          <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold text-xs border border-cyan-500/30">
-              ${t.name.charAt(0)}
-            </div>
-            <span class="text-xs font-bold text-white">${t.name}</span>
-          </div>
-          <p class="text-xs text-slate-300 italic">"${t.text}"</p>
-          <div class="text-yellow-400 text-[10px]">
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function calculateWR() {
-      const total = parseFloat(document.getElementById('wr-total-matches').value);
-      const currentWR = parseFloat(document.getElementById('wr-current').value);
-      const targetWR = parseFloat(document.getElementById('wr-target').value);
-
-      if(!total || isNaN(currentWR) || !targetWR) {
-        showToast("Harap isi semua kolom kalkulator!");
-        return;
-      }
-      if(targetWR >= 100 || targetWR <= currentWR) {
-        showToast("Target Win Rate tidak valid!");
-        return;
-      }
-
-      const currentWins = total * (currentWR / 100);
-      const requiredWins = Math.ceil((targetWR * total - 100 * currentWins) / (100 - targetWR));
-
-      document.getElementById('wr-result-text').innerText = `${requiredWins} Win Streak`;
-      document.getElementById('wr-result-box').classList.remove('hidden');
-    }
-
-    function renderHistoryTable() {
-      const tbody = document.getElementById('history-table-body');
-      if(transactionsHistory.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500">Belum ada riwayat transaksi.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = transactionsHistory.map(tr => `
-        <tr class="hover:bg-slate-900/50">
-          <td class="p-3 font-mono font-bold text-cyan-400">${tr.id}</td>
-          <td class="p-3">${tr.game}</td>
-          <td class="p-3">${tr.item}</td>
-          <td class="p-3 font-semibold text-white">${tr.total}</td>
-          <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">${tr.status}</span></td>
-        </tr>
-      `).join('');
-    }
-
-    /* --- MUSIC BGM CONTROLLER LOGIC --- */
-    function initBgmOptions() {
-      const selectEl = document.getElementById('admin-bgm-select');
-      selectEl.innerHTML = PRESET_BGMS.map(bgm => `
-        <option value="${bgm.id}">${bgm.artist} - ${bgm.title}</option>
-      `).join('') + `<option value="custom">-- Gunakan Custom Link URL MP3 --</option>`;
-
-      // Set default
-      updateSongDisplayInfo(activeBgm.title, activeBgm.artist);
-    }
-
-    function setupAudioPlayer() {
-      const audio = document.getElementById('bgm-audio');
-      audio.src = activeBgm.url;
-    }
-
-    function toggleMusic() {
-      const audio = document.getElementById('bgm-audio');
-      const icon = document.getElementById('music-icon');
-      const eq = document.getElementById('music-eq');
-
-      if (isMusicPlaying) {
-        audio.pause();
-        isMusicPlaying = false;
-        icon.className = "fa-solid fa-play text-xs";
-        eq.style.opacity = '0.3';
-      } else {
-        audio.play().then(() => {
-          isMusicPlaying = true;
-          icon.className = "fa-solid fa-pause text-xs";
-          eq.style.opacity = '1';
-        }).catch(err => {
-          showToast("Browser memblokir autoplay audio. Klik play lagi!");
-        });
-      }
-    }
-
-    function updateSongDisplayInfo(title, artist) {
-      document.getElementById('bgm-title-display').innerText = title;
-      document.getElementById('bgm-artist-display').innerText = artist;
-    }
-
-    function handlePresetSongSelect() {
-      const val = document.getElementById('admin-bgm-select').value;
-      const urlInput = document.getElementById('admin-bgm-url');
-      if(val === 'custom') {
-        urlInput.value = '';
-        urlInput.focus();
-      } else {
-        const selected = PRESET_BGMS.find(b => b.id === val);
-        if(selected) {
-          urlInput.value = selected.url;
-        }
-      }
-    }
-
-    function saveAdminBgmSettings() {
-      const selectVal = document.getElementById('admin-bgm-select').value;
-      const customUrl = document.getElementById('admin-bgm-url').value.trim();
-      const audio = document.getElementById('bgm-audio');
-
-      let targetUrl = "";
-      let title = "Custom Song";
-      let artist = "Admin Playlist";
-
-      if(selectVal !== 'custom') {
-        const found = PRESET_BGMS.find(b => b.id === selectVal);
-        if(found) {
-          targetUrl = found.url;
-          title = found.title;
-          artist = found.artist;
-        }
-      } else {
-        if(!customUrl) {
-          showToast("Harap masukkan URL MP3 yang valid!");
-          return;
-        }
-        targetUrl = customUrl;
-      }
-
-      audio.src = targetUrl;
-      updateSongDisplayInfo(title, artist);
-
-      if(isMusicPlaying) {
-        audio.play();
-      }
-      showToast("Lagu BGM berhasil diperbarui & disimpan!");
-    }
-
-    /* --- ADMIN PANEL SECURITY & MANAGEMENT --- */
-    function openAdminAuthModal() {
-      document.getElementById('admin-pin-input').value = '';
-      document.getElementById('pin-error-msg').classList.add('hidden');
-      document.getElementById('admin-auth-modal').classList.remove('hidden');
-    }
-
-    function closeAdminAuthModal() {
-      document.getElementById('admin-auth-modal').classList.add('hidden');
-    }
-
-    function verifyAdminPin() {
-      const pin = document.getElementById('admin-pin-input').value.trim();
-      if(pin ==='3573') {
-        closeAdminAuthModal();
-        switchTab('admin');
-        showToast("Login Admin Berhasil!");
-      } else {
-        document.getElementById('pin-error-msg').classList.remove('hidden');
-      }
-    }
-
-    function saveAdminCoupon() {
-      const code = document.getElementById('admin-coupon-code').value.trim();
-      const disc = parseInt(document.getElementById('admin-coupon-discount').value);
-
-      if(!code || isNaN(disc)) {
-        showToast("Harap isi kode kupon dan nominal diskon!");
-        return;
-      }
-
-      currentCoupon = { code: code.toUpperCase(), discount: disc };
-      showToast(`Kupon ${code.toUpperCase()} potongan Rp ${disc.toLocaleString('id-ID')} disimpan!`);
-    }
-
-    function saveAdminAnnouncement() {
-      const text = document.getElementById('admin-announcement-input').value.trim();
-      if(text) {
-        document.getElementById('announcement-text').innerText = text;
-        showToast("Teks pengumuman diperbarui!");
-      }
-    }
-
-    function toggleMaintenanceMode() {
-      isMaintenance = !isMaintenance;
-      const btn = document.getElementById('maintenance-toggle-btn');
-      const alertBar = document.getElementById('maintenance-alert');
-
-      if(isMaintenance) {
-        btn.innerText = "ON (Aktif)";
-        btn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition bg-rose-600 text-white";
-        alertBar.classList.remove('hidden');
-        showToast("Mode Maintenance DIAKTIFKAN!");
-      } else {
-        btn.innerText = "OFF";
-        btn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition bg-slate-800 text-slate-400";
-        alertBar.classList.add('hidden');
-        showToast("Mode Maintenance DIMATIKAN!");
-      }
-    }
-
-    function addNewTestimonial() {
-      const name = document.getElementById('admin-testi-name').value.trim();
-      const msg = document.getElementById('admin-testi-msg').value.trim();
-
-      if(!name || !msg) {
-        showToast("Harap isi nama dan ulasan testimoni!");
-        return;
-      }
-
-      testimonialsData.unshift({ name, text: msg });
-      renderTestimonials();
-      document.getElementById('admin-testi-name').value = '';
-      document.getElementById('admin-testi-msg').value = '';
-      showToast("Testimoni baru berhasil ditambahkan!");
-    }
-
-    /* --- UTILITY FUNCTIONS --- */
-    function showToast(message) {
-      const toast = document.getElementById('toast-notif');
-      document.getElementById('toast-msg').innerText = message;
-      toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3000);
-    }
-
-    function copyToClipboard(text) {
-      const el = document.createElement('textarea');
-      el.value = text;
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
-      showToast("Nomor berhasil disalin ke clipboard!");
-    }
-  </script>
+
+<body>
+<div class="ambient"></div>
+<canvas id="universe"></canvas>
+
+<div id="loader">
+ <div class="loader-logo">NEX<span>ORA</span></div>
+ <div style="color:#8193ba;font-size:10px;letter-spacing:4px;margin-top:10px">FUTURISTIC DIGITAL SPACE</div>
+ <div class="loader-line"></div>
+</div>
+
+<header>
+ <div class="logo">NEX<span>ORA</span><small style="font-size:9px;color:#8495b7"> 3.0</small></div>
+ <div class="header-right">
+  <div class="clock"><div id="clock">00:00:00</div><small id="date"></small></div>
+  <div class="avatar">N</div>
+ </div>
+</header>
+
+<div class="layout">
+<aside>
+ <div class="navtitle">MAIN MENU</div>
+ <div class="nav active" onclick="home()">⌂ &nbsp; Dashboard</div>
+ <div class="nav" onclick="category('all')">▦ &nbsp; All Features</div>
+ <div class="nav" onclick="category('game')">🎮 &nbsp; Gaming</div>
+ <div class="nav" onclick="category('utility')">⚙ &nbsp; Utilities</div>
+ <div class="nav" onclick="category('productivity')">📝 &nbsp; Productivity</div>
+ <div class="nav" onclick="category('creative')">✦ &nbsp; Creative</div>
+ <div class="navtitle">PERSONAL SPACE</div>
+ <div class="nav" onclick="openTool('notes')">📝 &nbsp; Notes</div>
+ <div class="nav" onclick="openTool('todo')">✓ &nbsp; My Tasks</div>
+ <div class="nav" onclick="openTool('focus')">◷ &nbsp; Focus Mode</div>
+</aside>
+
+<main>
+<section id="dashboard">
+ <div class="hero">
+  <div class="eyebrow">WELCOME TO YOUR DIGITAL UNIVERSE</div>
+  <h1>Explore Beyond<br>Possibilities.</h1>
+  <p>One universe. Endless possibilities. Temukan berbagai alat, hiburan, kreativitas, dan pengetahuan dalam satu tempat.</p>
+  <button onclick="$('search').focus()">EXPLORE NOW ↗</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><small>AVAILABLE TOOLS</small><strong>20+</strong></div>
+  <div class="stat"><small>MY NOTES</small><strong id="noteCount">0</strong></div>
+  <div class="stat"><small>ACTIVE TASKS</small><strong id="taskCount">0</strong></div>
+ </div>
+
+ <input id="search" class="search" placeholder="⌕  Search anything..." oninput="searchTools()">
+
+ <div class="section"><h2>Explore Features</h2><small>20 APPLICATIONS</small></div>
+ <div class="grid" id="tools"></div>
+</section>
+
+<section id="workspace" class="hidden">
+ <button class="secondary back" onclick="home()">← Back to dashboard</button>
+ <div id="workspaceContent"></div>
+</section>
+<footer>NEXORA 3.0 · YOUR DIGITAL UNIVERSE</footer>
+</main>
+</div>
+
+<div class="mobile">
+ <div onclick="home()"><b>⌂</b>Home</div>
+ <div onclick="category('game')"><b>🎮</b>Games</div>
+ <div onclick="category('utility')"><b>⚙</b>Tools</div>
+ <div onclick="category('productivity')"><b>📝</b>Work</div>
+ <div onclick="category('all')"><b>▦</b>Explore</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const features=[
+['🎮','Tebak Angka','Tebak angka rahasia','game','guess'],
+['⭕','Tic Tac Toe','Permainan X dan O','game','ttt'],
+['🎲','Dadu Digital','Lempar dadu virtual','game','dice'],
+['🪙','Koin Digital','Lempar koin','game','coin'],
+['🧠','Kuis Pengetahuan','Uji wawasanmu','game','quiz'],
+['🧮','Kalkulator','Hitung angka','utility','calc'],
+['⏱️','Stopwatch','Hitung waktu','utility','stopwatch'],
+['⏳','Countdown','Hitung mundur','utility','countdown'],
+['🌈','Color Generator','Buat warna random','creative','color'],
+['💡','Generator Ide','Temukan inspirasi','creative','ideas'],
+['💬','Kata-Kata','Kutipan random','creative','quotes'],
+['🌍','Fakta Dunia','Fakta menarik','creative','facts'],
+['📝','Catatan','Simpan tulisan','productivity','notes'],
+['✅','To-do List','Atur kegiatan','productivity','todo'],
+['🎯','Focus Mode','Timer fokus','productivity','focus'],
+['📅','Kalender','Lihat tanggal','utility','calendar'],
+['🔐','Password Generator','Buat password acak','utility','password'],
+['🔢','Unit Converter','Konversi satuan','utility','convert'],
+['🌐','World Clock','Waktu berbagai kota','utility','world'],
+['🎨','RGB Explorer','Eksplorasi warna','creative','rgb']
+];
+
+function render(arr=features){
+ $('tools').innerHTML='';
+ arr.forEach((f,i)=>{
+  let el=document.createElement('div');
+  el.className='tool';el.style.animationDelay=(i%8)*.05+'s';
+  let icon=document.createElement('div');icon.className='icon';icon.textContent=f[0];
+  let h=document.createElement('h3');h.textContent=f[1];
+  let p=document.createElement('p');p.textContent=f[2];
+  el.append(icon,h,p);el.onclick=()=>openTool(f[4]);
+  $('tools').appendChild(el);
+ });
+}
+render();
+
+function home(){
+ $('dashboard').classList.remove('hidden');
+ $('workspace').classList.add('hidden');
+ render();
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+}
+function category(cat){
+ $('dashboard').classList.remove('hidden');
+ $('workspace').classList.add('hidden');
+ $('search').value='';
+ render(cat==='all'?features:features.filter(f=>f[3]===cat));
+}
+function searchTools(){
+ let q=$('search').value.toLowerCase();
+ render(features.filter(f=>f.join(' ').toLowerCase().includes(q)));
+}
+
+const panels={
+guess:`<input id="guess" type="number" placeholder="Angka 1-100"><button onclick="checkGuess()">TEBAK</button><div class="output" id="guessResult">Mulai bermain!</div><button class="secondary" onclick="newGuess()">Game Baru</button>`,
+ttt:`<div class="options" id="tttBoard"></div><div class="output" id="tttResult">Giliran X</div><button onclick="newTTT()">Ulangi</button>`,
+dice:`<div class="bigtime" id="diceResult">🎲</div><button onclick="rollDice()">LEMPAR DADU</button>`,
+coin:`<div class="bigtime" id="coinResult">🪙</div><button onclick="flipCoin()">LEMPAR KOIN</button>`,
+quiz:`<div class="output" id="quizQuestion"></div><div class="options" id="quizOptions"></div><div class="output" id="quizResult"></div><button onclick="nextQuiz()">BERIKUTNYA →</button>`,
+calc:`<input id="calcDisplay" readonly placeholder="0" style="font-size:28px;text-align:right"><div class="options" id="calcKeys"></div>`,
+stopwatch:`<div class="bigtime" id="watch">00:00:00</div><button onclick="startWatch()">Mulai</button><button class="secondary" onclick="pauseWatch()">Pause</button><button class="secondary" onclick="resetWatch()">Reset</button>`,
+countdown:`<input id="countMinutes" type="number" placeholder="Durasi menit"><div class="bigtime" id="countDisplay">00:00</div><button onclick="startCount()">Mulai</button><button class="secondary" onclick="stopCount()">Stop</button>`,
+color:`<div class="colorbox" id="colorBox" style="background:#719aff"></div><div class="output" id="colorCode">#719AFF</div><button onclick="newColor()">Acak Warna</button><button class="secondary" onclick="copyText('colorCode')">Salin</button>`,
+ideas:`<div class="output" id="ideaResult">Cari inspirasi baru.</div><button onclick="randomIdea()">BUAT IDE</button>`,
+quotes:`<div class="output" id="quoteResult">Kata-kata untuk hari ini.</div><button onclick="randomQuote()">ACAK KALIMAT</button>`,
+facts:`<div class="output" id="factResult">Temukan fakta baru.</div><button onclick="randomFact()">FAKTA BERIKUTNYA</button>`,
+notes:`<textarea id="note" placeholder="Tulis catatanmu..."></textarea><button onclick="saveNote()">SIMPAN</button><div class="output" id="noteStatus"></div>`,
+todo:`<input id="task" placeholder="Kegiatan baru..."><button onclick="addTodo()">Tambah</button><ul class="list" id="todoList"></ul>`,
+focus:`<div class="bigtime" id="focusTime">25:00</div><div class="output" id="focusStatus">Siap untuk fokus?</div><button onclick="startFocus()">MULAI FOKUS</button><button class="secondary" onclick="resetFocus()">RESET</button>`,
+calendar:`<div class="output" id="calendarDisplay"></div>`,
+password:`<input id="passLength" type="number" value="16" min="8" max="64"><div class="output" id="passwordResult">Password akan muncul di sini.</div><button onclick="makePassword()">BUAT PASSWORD</button><button class="secondary" onclick="copyText('passwordResult')">SALIN</button>`,
+convert:`<input id="convertValue" type="number" placeholder="Masukkan angka"><select id="convertType"><option value="km">Kilometer → Meter</option><option value="m">Meter → Kilometer</option><option value="kg">Kilogram → Gram</option><option value="c">Celsius → Fahrenheit</option><option value="f">Fahrenheit → Celsius</option></select><button onclick="convertUnit()">KONVERSI</button><div class="output" id="convertResult"></div>`,
+world:`<div class="output" id="worldResult"></div>`,
+rgb:`<div class="colorbox" id="rgbBox"></div><label>RED</label><input type="range" id="red" min="0" max="255" value="100" oninput="updateRGB()"><label>GREEN</label><input type="range" id="green" min="0" max="255" value="130" oninput="updateRGB()"><label>BLUE</label><input type="range" id="blue" min="0" max="255" value="255" oninput="updateRGB()"><div class="output" id="rgbCode"></div>`
+};
+
+function openTool(id){
+ $('dashboard').classList.add('hidden');
+ $('workspace').classList.remove('hidden');
+ let title=features.find(f=>f[4]===id)?.[1]||id;
+ $('workspaceContent').innerHTML=`<div class="section"><h2>${title}</h2><small>NEXORA APPLICATION</small></div><div class="panel active">${panels[id]}</div>`;
+ $('workspace').scrollIntoView({behavior:'smooth'});
+ if(id==='notes')loadNote();
+ if(id==='todo')renderTodo();
+ if(id==='focus')showFocus();
+ if(id==='calendar')calendar();
+ if(id==='world')world();
+ if(id==='ttt')newTTT();
+ if(id==='quiz'){qi=-1;nextQuiz()}
+ if(id==='calc')buildCalc();
+ if(id==='rgb')updateRGB();
+}
+
+// CLOCK
+function updateClock(){
+ let d=new Date();
+ $('clock').textContent=d.toLocaleTimeString('id-ID');
+ $('date').textContent=d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+}
+setInterval(updateClock,1000);updateClock();
+
+// GUESS
+let secret=Math.ceil(Math.random()*100);
+function newGuess(){secret=Math.ceil(Math.random()*100);$('guess').value='';$('guessResult').textContent='Angka baru dipilih!'}
+function checkGuess(){
+ let n=Number($('guess').value);
+ if(!Number.isInteger(n)||n<1||n>100){$('guessResult').textContent='Masukkan angka 1-100.';return}
+ $('guessResult').textContent=n===secret?'🎉 BENAR!':n<secret?'Terlalu kecil!':'Terlalu besar!';
+}
+
+// TIC TAC TOE
+let board=[],turn='X',finished=false;
+function newTTT(){board=Array(9).fill('');turn='X';finished=false;drawTTT()}
+function drawTTT(){
+ $('tttBoard').innerHTML='';
+ board.forEach((v,i)=>{
+ let b=document.createElement('button');b.className='secondary';b.style.height='75px';b.style.fontSize='27px';b.textContent=v||'·';
+ b.onclick=()=>moveTTT(i);$('tttBoard').appendChild(b);
+ });
+ $('tttResult').textContent='Giliran '+turn;
+}
+function moveTTT(i){
+ if(board[i]||finished)return;
+ board[i]=turn;
+ let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ if(wins.some(w=>w.every(x=>board[x]===turn))){
+ finished=true;drawTTT();$('tttResult').textContent=turn+' MENANG!';return;
+ }
+ if(board.every(Boolean)){finished=true;drawTTT();$('tttResult').textContent='SERI!';return}
+ turn=turn==='X'?'O':'X';drawTTT();
+}
+function rollDice(){$('diceResult').textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random()*6)]}
+function flipCoin(){$('coinResult').textContent=Math.random()<.5?'🪙 ANGKA':'🪙 GAMBAR'}
+
+// QUIZ
+const qs=[
+['Planet terbesar?',['Bumi','Jupiter','Mars','Venus'],1],
+['Ibu kota Australia?',['Sydney','Melbourne','Canberra','Perth'],2],
+['Samudra terluas?',['Hindia','Atlantik','Pasifik','Arktik'],2],
+['Benua terbesar?',['Asia','Afrika','Eropa','Australia'],0],
+['Gas terbanyak di atmosfer?',['Oksigen','Nitrogen','Hidrogen','CO2'],1],
+['Gunung tertinggi di dunia?',['K2','Everest','Kilimanjaro','Fuji'],1]
+];
+let qi=0,answered=false;
+function nextQuiz(){
+ qi=(qi+1)%qs.length;answered=false;
+ let q=qs[qi];$('quizQuestion').textContent=q[0];$('quizOptions').innerHTML='';
+ q[1].forEach((a,i)=>{
+ let b=document.createElement('button');b.textContent=a;
+ b.onclick=()=>{if(answered)return;answered=true;$('quizResult').textContent=i===q[2]?'✓ Benar!':'✕ Jawaban: '+q[1][q[2]]};
+ $('quizOptions').appendChild(b);
+ });
+ $('quizResult').textContent='Pilih jawabanmu.';
+}
+
+// CALCULATOR
+function buildCalc(){
+ let keys=['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'];
+ $('calcKeys').innerHTML='';
+ keys.forEach(k=>{
+ let b=document.createElement('button');b.textContent=k;b.className='secondary';
+ b.onclick=()=>calcPress(k);$('calcKeys').appendChild(b);
+ });
+}
+let expression='';
+function calcPress(k){
+ if(k==='C')expression='';
+ else if(k==='='){
+  try{
+   if(!/^[0-9+\-*/().\s]+$/.test(expression))throw Error();
+   const t=expression.match(/\d*\.?\d+|[()+*/-]/g);
+   if(!t||t.join('')!==expression.replace(/\s/g,''))throw Error();
+   let pos=0;
+   function atom(){
+    if(t[pos]==='('){pos++;let x=add();if(t[pos++]!==')')throw Error();return x}
+    if(t[pos]==='-'){pos++;return -atom()}
+    let n=Number(t[pos++]);if(!Number.isFinite(n))throw Error();return n;
+   }
+   function mul(){let x=atom();while(['*','/'].includes(t[pos])){let op=t[pos++],y=atom();x=op==='*'?x*y:x/y}return x}
+   function add(){let x=mul();while(['+','-'].includes(t[pos])){let op=t[pos++],y=mul();x=op==='+'?x+y:x-y}return x}
+   let r=add();if(pos!==t.length||!Number.isFinite(r))throw Error();expression=String(r);
+  }catch(e){expression='Error'}
+ }else expression+=({'÷':'/','×':'*','−':'-'}[k]||k);
+ $('calcDisplay').value=expression;
+}
+
+// STOPWATCH
+let elapsed=0,watchInterval=null;
+function updateWatch(){
+ let h=Math.floor(elapsed/3600),m=Math.floor(elapsed%3600/60),s=elapsed%60;
+ $('watch').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
+}
+function startWatch(){if(watchInterval)return;watchInterval=setInterval(()=>{elapsed++;updateWatch()},1000)}
+function pauseWatch(){clearInterval(watchInterval);watchInterval=null}
+function resetWatch(){pauseWatch();elapsed=0;updateWatch()}
+
+// COUNTDOWN
+let remaining=0,countInterval=null;
+function drawCount(){$('countDisplay').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function startCount(){
+ if(countInterval)return;
+ if(remaining===0){
+  let n=Number($('countMinutes').value);
+  if(!Number.isFinite(n)||n<=0){$('countDisplay').textContent='Masukkan durasi';return}
+  remaining=Math.min(n,1440)*60;
+ }
+ drawCount();
+ countInterval=setInterval(()=>{
+ remaining--;drawCount();
+ if(remaining<=0){stopCount();$('countDisplay').textContent='SELESAI!';}
+ },1000);
+}
+function stopCount(){clearInterval(countInterval);countInterval=null}
+
+// CREATIVE
+const quotes=['Waktu tidak pernah menunggu kesiapan seseorang.','Jangan biarkan emosi mengalahkan kebijaksanaan.','Setiap perjalanan punya prosesnya sendiri.','Pengetahuan membuat dunia lebih luas.','Diam bukan berarti tidak memiliki pendapat.','Masa depan dibangun oleh keputusan hari ini.'];
+const facts=['Gurita memiliki tiga jantung.','Antarktika adalah gurun terbesar di dunia.','Venus berputar dengan arah berlawanan dari kebanyakan planet.','Jupiter memiliki badai raksasa yang dikenal sebagai Bintik Merah Besar.','Air dapat ditemukan dalam tiga wujud: padat, cair, dan gas.'];
+const ideas=['Pelajari satu negara baru setiap hari.','Buat proyek website sederhana.','Tuliskan lima hal yang ingin kamu pelajari.','Buat peta interaktif dunia.','Coba membuat permainan sederhana.'];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function randomQuote(){$('quoteResult').textContent=pick(quotes)}
+function randomFact(){$('factResult').textContent=pick(facts)}
+function randomIdea(){$('ideaResult').textContent=pick(ideas)}
+
+// COLOR
+function newColor(){
+ let c='#'+Math.floor(Math.random()*16777216).toString(16).padStart(6,'0').toUpperCase();
+ $('colorBox').style.background=c;$('colorCode').textContent=c;
+}
+function updateRGB(){
+ let c=`rgb(${$('red').value}, ${$('green').value}, ${$('blue').value})`;
+ $('rgbBox').style.background=c;$('rgbCode').textContent=c;
+}
+
+// NOTES
+function loadNote(){$('note').value=localStorage.getItem('nxnote')||''}
+function saveNote(){
+ localStorage.setItem('nxnote',$('note').value);
+ $('noteStatus').textContent='Catatan tersimpan.';
+ updateStats();
+}
+
+// TODO
+function getTodos(){return JSON.parse(localStorage.getItem('nxtodo')||'[]')}
+function renderTodo(){
+ $('todoList').innerHTML='';
+ getTodos().forEach((t,i)=>{
+ let li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');
+ s.textContent=(t.done?'✓ ':'○ ')+t.text;
+ s.style.textDecoration=t.done?'line-through':'none';
+ s.onclick=()=>{let a=getTodos();a[i].done=!a[i].done;saveTodo(a)};
+ b.textContent='×';b.className='secondary';
+ b.onclick=()=>{let a=getTodos();a.splice(i,1);saveTodo(a)};
+ li.append(s,b);$('todoList').appendChild(li);
+ });
+}
+function saveTodo(a){localStorage.setItem('nxtodo',JSON.stringify(a));renderTodo();updateStats()}
+function addTodo(){
+ let t=$('task').value.trim();if(!t)return;
+ let a=getTodos();a.push({text:t,done:false});$('task').value='';saveTodo(a);
+}
+function updateStats(){
+ $('noteCount').textContent=localStorage.getItem('nxnote')?1:0;
+ $('taskCount').textContent=getTodos().filter(t=>!t.done).length;
+}
+updateStats();
+
+// FOCUS
+let focusSeconds=1500,focusInterval=null;
+function showFocus(){$('focusTime').textContent=String(Math.floor(focusSeconds/60)).padStart(2,'0')+':'+String(focusSeconds%60).padStart(2,'0')}
+function startFocus(){
+ if(focusInterval)return;
+ $('focusStatus').textContent='Sesi fokus sedang berjalan.';
+ focusInterval=setInterval(()=>{
+ focusSeconds--;showFocus();
+ if(focusSeconds<=0){
+ clearInterval(focusInterval);focusInterval=null;
+ $('focusStatus').textContent='Sesi fokus selesai!';
+ }
+ },1000);
+}
+function resetFocus(){
+ clearInterval(focusInterval);focusInterval=null;focusSeconds=1500;showFocus();
+ $('focusStatus').textContent='Siap untuk fokus?';
+}
+
+// CALENDAR
+function calendar(){
+ let d=new Date();
+ $('calendarDisplay').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+
+// PASSWORD
+function makePassword(){
+ let n=Math.max(8,Math.min(64,Number($('passLength').value)||16));
+ let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+ let bytes=new Uint32Array(n);crypto.getRandomValues(bytes);
+ $('passwordResult').textContent=Array.from(bytes,b=>chars[b%chars.length]).join('');
+}
+
+// CONVERTER
+function convertUnit(){
+ let v=Number($('convertValue').value),t=$('convertType').value;
+ if($('convertValue').value===''||!Number.isFinite(v)){$('convertResult').textContent='Masukkan angka valid.';return}
+ let out={km:v*1000,m:v/1000,kg:v*1000,c:v*9/5+32,f:(v-32)*5/9}[t];
+ $('convertResult').textContent='Hasil: '+out;
+}
+
+// WORLD CLOCK
+let worldInterval;
+function world(){
+ clearInterval(worldInterval);
+ const cities=[['Jakarta','Asia/Jakarta'],['Tokyo','Asia/Tokyo'],['London','Europe/London'],['New York','America/New_York'],['Dubai','Asia/Dubai'],['Sydney','Australia/Sydney']];
+ function update(){
+  $('worldResult').innerHTML='';
+  cities.forEach(([name,zone])=>{
+   let row=document.createElement('div');
+   row.style.padding='12px';row.style.borderBottom='1px solid #ffffff15';
+   row.textContent=name+' — '+new Date().toLocaleTimeString('id-ID',{timeZone:zone});
+   $('worldResult').appendChild(row);
+  });
+ }
+ update();worldInterval=setInterval(update,1000);
+}
+
+// COPY
+function copyText(id){
+ let text=$(id).textContent;
+ if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert('Tersalin!')).catch(()=>alert('Gagal menyalin.'));
+ else alert('Clipboard tidak tersedia di konteks ini.');
+}
+
+// PARTICLE ENGINE
+const canvas=$('universe'),ctx=canvas.getContext('2d');
+let particles=[],mouse={x:-1000,y:-1000};
+function resize(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ let count=Math.min(85,Math.floor(innerWidth/9));
+ particles=Array.from({length:count},()=>({
+  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+  size:Math.random()*1.8+.5,speed:Math.random()*.35+.12,
+  phase:Math.random()*6
+ }));
+}
+function animate(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ particles.forEach((p,i)=>{
+  p.y-=p.speed;p.phase+=.012;
+  if(p.y<0){p.y=innerHeight;p.x=Math.random()*innerWidth}
+  let dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);
+  if(d<120&&d>0){p.x-=dx*.002;p.y-=dy*.002}
+  ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fillStyle=`rgba(135,165,255,${.3+Math.sin(p.phase)*.2})`;ctx.fill();
+  for(let j=i+1;j<particles.length;j++){
+   let q=particles[j],dist=Math.hypot(p.x-q.x,p.y-q.y);
+   if(dist<100){
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+    ctx.strokeStyle=`rgba(110,145,255,${(1-dist/100)*.13})`;ctx.stroke();
+   }
+  }
+ });
+ requestAnimationFrame(animate);
+}
+resize();animate();
+window.addEventListener('resize',resize);
+window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+window.addEventListener('pointerleave',()=>{mouse.x=-1000;mouse.y=-1000});
+
+// LOADING SCREEN
+window.addEventListener('load',()=>{
+ setTimeout(()=>$('loader').classList.add('hide'),900);
+});
+</script>
 </body>
 </html>
